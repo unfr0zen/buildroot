@@ -8,7 +8,7 @@
 };
 &uart1 { status = "okay"; };
 &gpmi { status = "okay"; nand-on-flash-bbt; };
-&usbotg1 { dr_mode = "peripheral"; status = "okay"; };
+&usbotg1 { dr_mode = "peripheral"; disable-over-current; status = "okay"; };
 
 &iomuxc {
  pin_uart1: uart1-grp { fsl,pins = <0x94 0x3dc 0x830 0x03 0x02 0x1b0b1 0x98 0x3e0 0x00 0x03 0x00 0x1b0b1>; };
@@ -64,7 +64,8 @@
  fsl,legacy-bch-geometry;
  partitions { compatible = "fixed-partitions"; #address-cells = <1>; #size-cells = <1>;
   partition@0 { label = "u-boot"; reg = <0 0x400000>; read-only; };
-  partition@400000 { label = "ubipart"; reg = <0x400000 0x1fc00000>; };
+  partition@400000 { label = "ubipart"; reg = <0x400000 0x1f400000>; };
+  partition@1f800000 { label = "oopsdata"; reg = <0x1f800000 0x800000>; };
  };
 };
 

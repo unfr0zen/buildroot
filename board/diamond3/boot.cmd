@@ -1,5 +1,3 @@
-setenv mtdparts mtdparts=mx6_nand:4m(u-boot),-(ubipart)
-ubi part ubipart
 ubi read 0x83000000 kernel
 ubi read 0x85000000 dtb
 ubi read 0x86000000 initramfs

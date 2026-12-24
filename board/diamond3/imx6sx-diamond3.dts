@@ -28,7 +28,7 @@
  vref: regulator-vref { compatible = "regulator-fixed"; regulator-name = "adc-vref"; regulator-min-microvolt = <3300000>; regulator-max-microvolt = <3300000>; regulator-always-on; };
 
 };
-&usdhc2 { pinctrl-names = "default"; pinctrl-0 = <&pin_sdio>; bus-width = <4>; non-removable; mmc-pwrseq = <&wifi_pwrseq>; status = "okay";
+&usdhc2 { pinctrl-names = "default"; pinctrl-0 = <&pin_sdio>; bus-width = <4>; non-removable; no-1-8-v; keep-power-in-suspend; mmc-pwrseq = <&wifi_pwrseq>; status = "okay";
  #address-cells = <1>; #size-cells = <0>;
  wifi@1 { reg = <1>; compatible = "brcm,bcm4329-fmac"; interrupt-parent = <&gpio5>; interrupts = <15 4>; interrupt-names = "host-wake"; };
 };
@@ -86,6 +86,8 @@
   MX6SX_PAD_KEY_ROW3__GPIO2_IO_18 0x1b0b0
   MX6SX_PAD_GPIO1_IO04__GPIO1_IO_4 0x1b0b0
   MX6SX_PAD_SD3_DATA0__GPIO7_IO_2 0x1b0b0
+  MX6SX_PAD_ENET1_MDIO__OSC32K_32K_OUT 0x10b0
+  MX6SX_PAD_RGMII2_RD3__GPIO5_IO_15 0xc0000000
  >; };
 };
 &wdog1 { status = "okay"; };

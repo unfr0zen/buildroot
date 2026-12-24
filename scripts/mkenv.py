@@ -10,7 +10,7 @@ values = {
     'bootcmd': '; '.join(commands),
     'bootdelay': '1',
     'mtdids': 'nand0=mx6_nand',
-    'mtdparts': 'mtdparts=mx6_nand:4m(u-boot),-(ubipart)',
+    'mtdparts': 'mtdparts=mx6_nand:4m(u-boot),500m(ubipart),8m(oopsdata)',
     'stdin': 'serial', 'stdout': 'serial', 'stderr': 'serial',
 }
 if len(sys.argv) > 2 and sys.argv[2] == 'onyx':
